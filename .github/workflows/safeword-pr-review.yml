@@ -35,9 +35,11 @@ jobs:
     if: github.event_name == 'pull_request_target' && github.event.action != 'edited'
     permissions:
       actions: read
+      checks: read
       contents: read
       issues: write
       pull-requests: write
+      statuses: read
     uses: ./.github/workflows/safeword-pr-review-worker.yml
     secrets: inherit
     with:
@@ -78,9 +80,11 @@ jobs:
         pull_number: ${{ fromJSON(needs.discover-ready-pull-requests.outputs.pull_numbers) }}
     permissions:
       actions: read
+      checks: read
       contents: read
       issues: write
       pull-requests: write
+      statuses: read
     uses: ./.github/workflows/safeword-pr-review-worker.yml
     secrets: inherit
     with:

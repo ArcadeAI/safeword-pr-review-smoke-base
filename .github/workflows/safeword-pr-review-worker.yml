@@ -47,9 +47,11 @@ jobs:
       deployment: false
     permissions:
       actions: read
+      checks: read
       contents: read
       issues: read
       pull-requests: read
+      statuses: read
     steps:
       - name: Assemble exact-head evidence as JSON
         env:

@@ -11,9 +11,11 @@ jobs:
   scheduled-review:
     permissions:
       actions: read
+      checks: read
       contents: read
       issues: write
       pull-requests: write
+      statuses: read
     uses: ./.github/workflows/safeword-pr-review-worker.yml
     secrets: inherit
     with:
